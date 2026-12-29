@@ -8,7 +8,7 @@ awaiting bootstrap (see Setup Checklist).
 ```
 PR -> pr-validation.yml   (Gate 2: install, build, checks — no AWS access)
         |
-merge to main -> deploy.yml
+push or merge to dev -> deploy.yml
         |
   [build]      clean build, ONE artifact: site.tar.gz + sha256 + manifest.json
         |
@@ -22,11 +22,25 @@ merge to main -> deploy.yml
                sync (no deletes) -> validate manifest -> delete stale
                TARGETED CloudFront invalidation (manifest diff)
                prod smoke tests (Gate 5) -> record pointers/production.json
+        |
+  [sync-main]  fast-forward main to the released commit
 ```
 
 Rollback: `rollback.yml` (Actions -> rollback -> Run workflow). Restores the
 previous release (or any SHA, or `initial`), full invalidation, smoke tests.
 Target recovery time: < 10 minutes including approval.
+
+### Branch model
+- **`dev`** is the working branch. Pull requests target it, and every push
+  deploys to https://dev.nextgendentalaustintx.com.
+- **`main`** records what is in production. Do not merge work into it; merging
+  there no longer deploys anything.
+- `protect-main` requires pull requests, so `sync-main` can only update `main`
+  if GitHub Actions is on that ruleset's bypass list. Without it the job warns
+  and `main` falls behind production; the live site is unaffected.
+- One release runs at a time. A release waiting for production approval holds
+  the next one, so approve, reject or cancel it before expecting a newer push
+  on the dev site.
 
 ### Environments & AWS access
 
@@ -37,7 +51,8 @@ Target recovery time: < 10 minutes including approval.
 | `production`| prod deploy (gated)| github-actions-nextgendental-deploy-prd       | prod bucket, releases read, CF E2UFM…  |
 
 No AWS keys are stored anywhere. Trust policies pin the repo and GitHub
-environment; restrict both environments to the `main` branch in settings.
+environment; restrict both environments to the `dev` and `main` branches in
+settings (`dev` deploys; `main` is where rollback runs from).
 
 ### Caching / headers
 - Non-HTML (incl. hashed `/_astro/*`): `public, max-age=31536000, immutable`
@@ -64,9 +79,9 @@ environment; restrict both environments to the `main` branch in settings.
 4. **Tighten dev role:** re-apply bootstrap with
    `-var 'dev_distribution_id=<ID>'` (plus github_repo var).
 5. **GitHub environments** (Settings -> Environments):
-   - `dev`: no reviewers; deployment branches: `main` only.
+   - `dev`: no reviewers; deployment branches: `dev` and `main`.
      Environment variable `DEV_DISTRIBUTION_ID=<ID from step 3>`.
-   - `production`: required reviewer **ratikk**; deployment branches: `main` only.
+   - `production`: required reviewer **ratikk**; deployment branches: `dev` and `main`.
 6. **Repository variables** (Settings -> Secrets and variables -> Actions -> Variables):
    `PUBLIC_RECAPTCHA_SITE_KEY`, `PUBLIC_LAMBDA_ENDPOINT`,
    `PUBLIC_GOOGLE_REVIEWS_ENDPOINT`, `PUBLIC_GOOGLE_ADS_ID`
@@ -110,7 +125,7 @@ This is the legacy path: it rebuilds (not artifact-promoted) and invalidates
 ## Troubleshooting
 - **`Could not assume role`** — check the GitHub environment name matches the
   trust policy (`dev` / `production`), and the workflow job declares
-  `environment:`; check deployment-branch restriction allows `main`.
+  `environment:`; check deployment-branch restriction allows `dev`.
 - **Smoke tests fail on staging** — nothing reached production; fix and re-push.
 - **Smoke tests fail on production** — run rollback (above), then investigate
   with the run logs and `releases/<sha>/manifest.json`.

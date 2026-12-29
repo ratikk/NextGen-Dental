@@ -1,6 +1,6 @@
 name: pr-validation
 
-# Gate 2 — code validation. Runs on every pull request targeting main.
+# Gate 2 — code validation. Runs on every pull request targeting dev or main.
 # No AWS credentials are used or needed in this workflow.
 #
 # Blocking checks: install (lock file), production build, secret scan.
@@ -10,7 +10,7 @@ name: pr-validation
 
 on:
   pull_request:
-    branches: [main]
+    branches: [dev, main]
 
 permissions:
   contents: read
@@ -76,3 +76,32 @@ jobs:
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Content guards, as in ratikk/Revital-Dental. NextGen and Revital share
+  # components, so these stop one practice's details reaching the other's site.
+  audit-guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Content guards
+        run: |
+          fail=0
+
+          # 1. Ratings in the schema must come from real reviews.
+          if grep -rn "aggregateRating" src/; then
+            echo "::error::aggregateRating found in source."; fail=1
+          fi
+
+          # 2. Revital Dental details must not appear on this site.
+          if grep -rniE "revital|\(?254\)?[ .-][0-9]{3}[ .-][0-9]{4}|book\.useordo\.ai" src/ public/ astro.config.mjs --include='*.*' -I; then
+            echo "::error::Revital Dental details found."; fail=1
+          fi
+
+          # 3. Unfilled template placeholders.
+          if grep -rnE '\[(Nearby Landmark|TODO|PLACEHOLDER)' src/; then
+            echo "::error::Unfilled template placeholder found."; fail=1
+          fi
+
+          [ "$fail" -eq 1 ] && exit 1
+          echo "All content guards passed."
