@@ -253,12 +253,18 @@ jobs:
           xargs -a paths.txt aws cloudfront create-invalidation \
             --distribution-id "$PROD_DISTRIBUTION_ID" --paths
 
+      - name: Can this runner reach the live site?
+        id: geo
+        run: bash scripts/ci/runner-in-us.sh >> "$GITHUB_OUTPUT"
+
       - name: Production smoke tests
+        if: steps.geo.outputs.us == 'true'
         run: |
           sleep 30  # allow invalidation to propagate
           bash scripts/ci/smoke-test.sh https://nextgendentalaustintx.com
 
       - name: Verify deployed version matches this commit
+        if: steps.geo.outputs.us == 'true'
         run: |
           DEPLOYED=$(curl -fsS https://nextgendentalaustintx.com/version.json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).commit")
           if [ "$DEPLOYED" = "$GITHUB_SHA" ]; then

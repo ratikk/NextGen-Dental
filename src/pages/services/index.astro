@@ -4,6 +4,8 @@ import ServiceCard from '../../components/ServiceCard.astro';
 import Button from '../../components/Button.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
 import services from '../../utils/services';
+import PatientCards from '../../components/PatientCards.astro';
+import { TEAM_IMAGES } from '../../utils/images';
 
 // Note: We removed the 'Hero' import as we are replacing it with the slim header
 ---
@@ -40,6 +42,22 @@ import services from '../../utils/services';
       </nav>
     </div>
   </div>
+
+  <PatientCards
+    urgent
+    title="Find the care you need"
+    photo={TEAM_IMAGES.drSuman}
+    photoAlt="Dr. Suman Kondragunta at NextGen Dental"
+    photoPosition="50% 6%"
+    cards={[
+      { icon: 'pain', heading: "I'm in pain or broke a tooth", copy: 'Call us first. Same-day visits may be available, depending on how urgent it is.', link: { text: 'What to Do in an Emergency', href: '/services/emergency-dentistry' } },
+      { icon: 'checkup', heading: 'I need a checkup or cleaning', copy: 'Regular care for you and your children.', links: [{ text: 'Dental Checkups', href: '/services/dental-checkup' }, { text: 'Teeth Cleaning', href: '/services/teeth-cleaning' }, { text: "Children's Dentistry", href: '/services/pediatric-dentistry' }] },
+      { icon: 'tooth', heading: "I'm missing a tooth", copy: 'Learn about implants and dentures, and what getting an implant involves.', links: [{ text: 'Dental Implants', href: '/services/dental-implants' }, { text: 'Dentures', href: '/services/dentures' }, { text: 'How Implants Work', href: '/patient-education/dental-implants-guide' }] },
+      { icon: 'smile', heading: 'I want to straighten or brighten my smile', copy: 'Explore your choices, and see before-and-after photos.', links: [{ text: 'Invisalign', href: '/services/invisalign' }, { text: 'Teeth Whitening', href: '/services/teeth-whitening' }, { text: 'Veneers', href: '/services/dental-veneers' }, { text: 'Smile Gallery', href: '/smile-gallery' }] },
+    ]}
+  >
+    <p class="pc-note"><strong>Call 911 or go to the ER</strong> if you have trouble breathing or swallowing, bleeding that won't stop, or a serious head or neck injury.</p>
+  </PatientCards>
 
   <div class="py-16 bg-white">
     <div class="container mx-auto px-4">

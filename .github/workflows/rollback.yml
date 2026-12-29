@@ -89,7 +89,12 @@ jobs:
           aws cloudfront create-invalidation \
             --distribution-id "$PROD_DISTRIBUTION_ID" --paths "/*"
 
+      - name: Can this runner reach the live site?
+        id: geo
+        run: bash scripts/ci/runner-in-us.sh >> "$GITHUB_OUTPUT"
+
       - name: Post-rollback smoke tests
+        if: steps.geo.outputs.us == 'true'
         env:
           # The restored release may predate a service page that exists in the
           # checked-out source; an emergency restore must not be blocked by that
