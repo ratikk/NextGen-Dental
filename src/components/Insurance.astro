@@ -1,0 +1,46 @@
+---
+// Homepage insurance section. The full detail lives on the Financing page.
+import { clinicInfo } from '../utils/clinicInfo';
+import { mainPlans } from '../utils/insurance';
+
+const tel = `tel:+1${clinicInfo.phone.replace(/\D/g, '')}`;
+---
+
+<section id="insurance" class="in" aria-labelledby="in-title">
+  <div class="in-wrap">
+    <div class="in-intro">
+      <h2 id="in-title">Do you take my insurance?</h2>
+      <p>We work with most major PPO plans, and many Medicare Advantage plans with dental benefits. Not sure about yours? Call us and we'll check your benefits for free.</p>
+      <p class="in-links">
+        <a class="in-main" href={tel}>Call {clinicInfo.displayPhone}</a>
+        <a class="in-second" href="/financing">Insurance and payment plans</a>
+      </p>
+    </div>
+
+    <ul class="in-list">
+      {mainPlans.map((plan) => <li>{plan}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .in { --deep: #292524; --brand: #a65b17; background: #fff; padding: 64px 0; scroll-margin-top: 120px; }
+  .in-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; display: grid; gap: 32px; }
+  .in h2 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.12; letter-spacing: -.02em; color: var(--deep); margin: 0; text-wrap: balance; }
+  .in-intro > p:not(.in-links) { margin: 16px 0 0; font-size: 1.125rem; line-height: 1.6; color: #374151; max-width: 36em; }
+  .in-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+  .in-links a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 600; transition: background-color .2s; }
+  .in .in-main { background: var(--brand); color: #fff; }
+  .in .in-main:hover { background: var(--deep); }
+  .in .in-second { border: 1px solid var(--brand); color: #8f5118; }
+  .in .in-second:hover { background: #fdf1e6; }
+  .in a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  .in-list { list-style: none; margin: 0; padding: 0; column-gap: 40px; }
+  .in-list li { break-inside: avoid; padding: 13px 0; border-bottom: 1px solid #eedcc9; color: var(--ink, #1f2937); font-weight: 600; line-height: 1.4; }
+  @media (min-width: 640px) { .in-list { columns: 2; } }
+  @media (min-width: 1000px) {
+    .in { padding: 88px 0; }
+    .in .in-wrap { grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .in * { transition: none !important; } }
+</style>
