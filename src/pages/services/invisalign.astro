@@ -113,14 +113,17 @@ const faqSchema = {
   <PatientCards
     title="What would you like to know?"
     cards={[
-      { icon: 'smile', heading: 'What happens at my first visit?', copy: 'We take a 3D scan of your teeth, with no messy molds, and use it to map out your treatment plan.', link: { text: 'See the Steps', href: '#how-it-works' } },
-      { icon: 'clock', heading: 'Will aligners fit my routine?', copy: "You'll wear them 20 to 22 hours a day and take them out to eat, brush and floss. We check your progress every 6 to 8 weeks.", link: { text: 'Read Common Questions', href: '#common-questions' } },
-      { icon: 'cost', heading: 'How can I pay?', copy: 'Use FSA or HSA funds, or pay monthly with CareCredit or Cherry. Many dental plans cover part of the cost.', link: { text: 'See Cost and Financing', href: '#cost' } },
+      { icon: 'smile', heading: 'What happens at my first visit?', copy: "We'll take a 3D scan, talk about what you'd like to change, and explain whether clear aligners are a good fit for you.", link: { text: 'See What to Expect', href: '#first-visit' } },
+      { icon: 'clock', heading: 'Will aligners fit my routine?', copy: 'See what wearing aligners is like day to day, from taking them out for meals to coming in for progress checks.', link: { text: 'See How Invisalign Works', href: '#how-it-works' } },
+      { icon: 'cost', heading: 'Will insurance help pay?', copy: 'Our team can help you check whether your plan includes orthodontic benefits and walk you through payment options.', link: { text: 'See Costs & Financing', href: '#cost' } },
     ]}
   >
-    <p class="pc-cta">
-      <a class="pc-solid" href={clinicInfo.booking.primary} data-booking-provider={clinicInfo.booking.provider} target="_blank" rel="noopener noreferrer">Book an Invisalign Consultation</a>
-    </p>
+    <div class="pc-talk">
+      <div class="pc-talk-links">
+        <a class="pc-solid" href={clinicInfo.booking.primary} data-booking-provider={clinicInfo.booking.provider} target="_blank" rel="noopener noreferrer">Book an Invisalign Consultation</a>
+        <a class="pc-outline" href={`tel:+1${clinicInfo.phone.replace(/\D/g, '')}`}>Call {clinicInfo.displayPhone}</a>
+      </div>
+    </div>
   </PatientCards>
 
   <div class="py-16 bg-white">
@@ -177,7 +180,7 @@ const faqSchema = {
         <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 before:to-transparent">
           
           <!-- Step 1 -->
-          <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+          <div id="first-visit" class="scroll-mt-40 relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
             <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-primary-100 group-[.is-active]:bg-primary-600 text-primary-600 group-[.is-active]:text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
               1
             </div>
