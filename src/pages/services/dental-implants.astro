@@ -3,7 +3,6 @@ import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
 import PatientCards from '../../components/PatientCards.astro';
-import { TEAM_IMAGES } from '../../utils/images';
 import { clinicInfo } from '../../utils/clinicInfo';
 
 const breadcrumbItems = [
@@ -73,15 +72,21 @@ const implantSchema = {
 
   <PatientCards
     title="Which one sounds like you?"
-    photo={TEAM_IMAGES.drSuman}
-    photoAlt="Dr. Suman Kondragunta at NextGen Dental"
-    photoPosition="50% 12%"
     cards={[
-      { icon: 'tooth', heading: "I'm missing one tooth", copy: 'Find out whether a single implant and crown could fill the gap.', link: { text: 'Explore Single Implants', href: '#single-implant' } },
-      { icon: 'denture', heading: 'My dentures move when I eat', copy: 'Ask whether implant-supported dentures could give you a more secure fit.', link: { text: 'Explore Implant Dentures', href: '#implant-dentures' } },
-      { icon: 'cost', heading: 'What will it cost?', copy: 'See what affects the cost, and how insurance and payment plans can help.', link: { text: 'See Cost and Payment Options', href: '#implant-cost' } },
+      { icon: 'tooth', heading: "I'm missing one tooth", copy: "A single implant and crown may be an option for filling the gap. At your consultation, we'll explain what's involved and whether it's a good fit for you.", link: { text: 'Explore Single Implants', href: '#single-implant' } },
+      { icon: 'denture', heading: 'My dentures move when I eat', copy: 'If your dentures shift while you chew or talk, ask whether implant-supported dentures could give you a more secure fit.', link: { text: 'Explore Implant Dentures', href: '#implant-dentures' } },
+      { icon: 'cost', heading: 'What will it cost?', copy: "We'll walk you through your written estimate, explain what's included, and help you understand your insurance and payment options.", link: { text: 'See Financing Options', href: '/financing' } },
     ]}
-  />
+  >
+    <div class="pc-talk">
+      <h3>Ready to talk through your options?</h3>
+      <p>Meet with our South Austin dental team to find out what could work for you and what your treatment would cost.</p>
+      <div class="pc-talk-links">
+        <a class="pc-solid" href={clinicInfo.booking.primary} data-booking-provider={clinicInfo.booking.provider} target="_blank" rel="noopener noreferrer">Book an Implant Consultation</a>
+        <a class="pc-outline" href={`tel:+1${clinicInfo.phone.replace(/\D/g, '')}`}>Call {clinicInfo.displayPhone}</a>
+      </div>
+    </div>
+  </PatientCards>
 
   <div class="py-16 bg-white">
     <div class="container mx-auto px-4">
