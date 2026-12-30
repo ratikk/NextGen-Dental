@@ -32,9 +32,8 @@ const rawPhone = clinicInfo.phone.replace(/\D/g, '');
           </a>
 
           <div class="flex items-center gap-2">
-            <Button href={`tel:${rawPhone}`} text={`Call ${clinicInfo.displayPhone}`} variant="outline" size="lg" />
-            <Button href={clinicInfo.booking.primary} bookingProvider={clinicInfo.booking.provider} text="Book Online" variant="primary" size="lg" target="_blank" rel="noopener noreferrer" />
-            <Button href={clinicInfo.booking.patientPortal} text="Returning Patients" variant="outline" size="lg" target="_blank" rel="noopener noreferrer" />
+            <Button href={`tel:${rawPhone}`} text="Call Us" variant="outline" size="lg" />
+            <Button href={clinicInfo.booking.primary} bookingProvider={clinicInfo.booking.provider} text="Book Now" variant="primary" size="lg" target="_blank" rel="noopener noreferrer" />
           </div>
         </div>
       </div>
@@ -63,8 +62,7 @@ const rawPhone = clinicInfo.phone.replace(/\D/g, '');
           </a>
           <!-- Primary mobile action. The number is shown, not hidden behind a
                "Call" label: patients dial it, read it aloud, and save it. Filled
-               style makes it the dominant control in the bar. Patient Portal moved
-               into the menu — it serves existing patients, and the space is needed. -->
+               style makes it the dominant control in the bar. -->
           <a
             href={`tel:${rawPhone}`}
             class="flex items-center gap-1.5 h-9 px-3 rounded-lg bg-primary-600 text-white text-sm font-semibold whitespace-nowrap hover:bg-primary-700 transition-colors duration-200"

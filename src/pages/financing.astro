@@ -194,8 +194,8 @@ const insuranceList = [
               class="bg-white text-gray-900 hover:bg-gray-100 border-white"
             />
             <Button
-              href="/contact"
-              text="Send Us a Message"
+              href={clinicInfo.textLink}
+              text={`Text Us: ${clinicInfo.textNumber}`}
               variant="outline"
               size="lg"
               class="text-white border-white hover:bg-white hover:text-gray-900"

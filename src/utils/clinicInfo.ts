@@ -4,6 +4,9 @@ export const clinicInfo = {
   name: "NextGen Dental",
   phone: "(512) 649-4419",
   displayPhone: "(512) 649-4419",
+  // Text messages only (supplied by the office, 2026-12-30). Calls go to `phone`.
+  textNumber: "(855) 487-1347",
+  textLink: "sms:+18554871347",
   address: {
     line1: "10001 S I-35 Frontage Rd Ste 350",
     city: "Austin",
@@ -32,20 +35,16 @@ export const clinicInfo = {
     // I added a placeholder for Twitter since it was missing in your source file
     yelp: "https://www.yelp.com/biz/next-gen-dental-no-title"
   },
-  // Booking destination is deliberately provider-agnostic. Zocdoc is PAID
-  // MARKETING and temporary; when it is replaced by a direct scheduler, change
-  // `primary` and `provider` here and nothing else. Never surface the vendor
-  // name in site copy — the button says "Book Online", not "Book with Zocdoc".
+  // Booking destination is deliberately provider-agnostic: to change scheduler,
+  // edit `primary` and `provider` here and nothing else. Never name the vendor in
+  // site copy — the button says "Book Online". The scheduler asks "existing or new
+  // patient?" first, so there is one booking button for everyone.
   booking: {
-    /** Current: zocdoc. Future: direct scheduler URL. */
-    primary: "https://book.modento.io/nextgen-dental/patient-details",
+    primary: "https://book.useordo.ai/next-gen-dental",
     /** Typed against the analytics enum, so an unlisted vendor fails `astro check`
      *  rather than silently dropping events. normalizeBookingProvider is the
      *  runtime backstop if this ever gets past the type checker. */
-    provider: "modento" as BookingProvider,
-    /** Not a portal yet: this opens the same scheduler as `primary`. If the practice
-     *  gets a real portal, put its URL here and relabel the buttons that use it. */
-    patientPortal: "https://book.modento.io/nextgen-dental/patient-details"
+    provider: "ordo" as BookingProvider
   }
 };
 

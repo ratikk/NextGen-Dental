@@ -144,10 +144,13 @@ const metaDescription = `Get in touch with ${clinicInfo.name} for appointments, 
           </div>
         </section>
 
-        <!-- Email -->
+        <!-- Text or email -->
         <section>
           <div class="p-6 sm:p-8 rounded-2xl border border-gray-200">
-            <h2 class="text-2xl font-bold font-heading text-gray-800 mb-4">Prefer to email?</h2>
+            <h2 class="text-2xl font-bold font-heading text-gray-800 mb-4">Prefer to text or email?</h2>
+            <a href={clinicInfo.textLink} class="flex items-center justify-center w-full min-h-[52px] mb-3 rounded-xl border border-primary-700 text-primary-800 font-semibold hover:bg-primary-50 transition-colors">
+              Text {clinicInfo.textNumber}
+            </a>
             <a href={`mailto:${clinicInfo.email}`} class="flex items-center justify-center w-full min-h-[52px] rounded-xl border border-primary-700 text-primary-800 font-semibold hover:bg-primary-50 transition-colors break-all px-3 text-center">
               {clinicInfo.email}
             </a>
@@ -155,7 +158,7 @@ const metaDescription = `Get in touch with ${clinicInfo.name} for appointments, 
               <strong>In pain or have an urgent problem?</strong> Please call us instead.
             </p>
             <p class="text-gray-700 mt-2">
-              For your privacy, leave health and insurance details out of emails.
+              For your privacy, leave health and insurance details out of texts and emails.
             </p>
           </div>
         </section>

@@ -16,7 +16,7 @@ const SERVICE_CATS    = Object.freeze(['preventive','cosmetic','restorative','em
 // Every provider we may switch to, enumerated NOW. The registry is deep-frozen and
 // guarded by blocking tests; a single-value enum meant that swapping booking vendor
 // would silently drop every appointment_click (fail-closed by design, so no throw).
-export const BOOKING_PROVIDERS = Object.freeze(['zocdoc','direct','modento','other']);
+export const BOOKING_PROVIDERS = Object.freeze(['zocdoc','direct','modento','ordo','other']);
 
 /**
  * Fold an unrecognised provider to 'other' instead of letting the event be

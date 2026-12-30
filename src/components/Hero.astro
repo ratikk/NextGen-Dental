@@ -140,17 +140,9 @@ const headingId = 'hero-heading';
         </div>
         </div>
 
-        {/* Actions sit BELOW the image: the headline sets context, the image
-            carries it, then the visitor is asked to act.
-
-            No Call button here — the phone number is already a filled primary
-            control in the header on mobile and in the nav on desktop, and the
-            sticky bar carries Call once the visitor scrolls past this block.
-            Repeating it a third time in one viewport is what the device
-            screenshot showed going wrong.
-
-            Both buttons open the same scheduler, which asks "existing or new
-            patient?" first. It is not a portal, so don't label it as one. */}
+        {/* Two buttons, one per way to reach us: Book Online and Call. The
+            scheduler asks "existing or new patient?" first, so returning patients
+            use the same button. */}
         {renderCtas && (
           <div class="container mx-auto px-4 max-w-5xl">
             <div
@@ -167,17 +159,12 @@ const headingId = 'hero-heading';
                 target="_blank"
                 rel="noopener noreferrer"
               />
-              {/* Existing-patient path. No bookingProvider stamp: a returning
-                  patient is not a new-patient conversion and must not inflate
-                  appointment_click. */}
               <Button
-                href={clinicInfo.booking.patientPortal}
-                text="Book a Returning Patient Visit"
+                href={`tel:+1${clinicInfo.phone.replace(/\D/g, '')}`}
+                text={`Call ${clinicInfo.displayPhone}`}
                 variant="outline"
                 size="lg"
                 class="w-full sm:w-auto"
-                target="_blank"
-                rel="noopener noreferrer"
               />
             </div>
           </div>

@@ -140,8 +140,8 @@ check('category unknown', pageCategoryFor('/keystatic') === 'other');
 // and dropped silently, because sendApprovedEvent is fail-closed and never throws.
 const bp = EVENT_REGISTRY.appointment_click.properties.booking_provider;
 check('enum carries every provider we may switch to',
-  bp.join(',') === 'zocdoc,direct,modento,other');
-for (const provider of ['zocdoc', 'direct', 'modento', 'other']) {
+  bp.join(',') === 'zocdoc,direct,modento,ordo,other');
+for (const provider of ['zocdoc', 'direct', 'modento', 'ordo', 'other']) {
   check(`booking_provider=${provider} accepted`,
     ok('appointment_click', { page_category: 'home', cta_location: 'header', booking_provider: provider }, '/').ok);
 }
@@ -161,7 +161,7 @@ check('normalized unknown vendor is ACCEPTED by the registry (event survives)',
       booking_provider: normalizeBookingProvider('brand-new-scheduler') }, '/').ok);
 
 check('provider enum is frozen', (() => {
-  try { bp.push('rogue'); return false; } catch { return bp.length === 4; }
+  try { bp.push('rogue'); return false; } catch { return bp.length === 5; }
 })());
 
 console.log(`\nnode ${process.version} · ${pass} passed · ${fail} failed · exit ${fail ? 1 : 0}`);

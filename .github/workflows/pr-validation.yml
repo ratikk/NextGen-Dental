@@ -94,7 +94,7 @@ jobs:
           fi
 
           # 2. Revital Dental details must not appear on this site.
-          if grep -rniE "revital|\(?254\)?[ .-][0-9]{3}[ .-][0-9]{4}|book\.useordo\.ai" src/ public/ astro.config.mjs --include='*.*' -I; then
+          if grep -rniE "revital|\(?254\)?[ .-][0-9]{3}[ .-][0-9]{4}|\(?844\)?[ .-]943[ .-]?2409|8449432409" src/ public/ astro.config.mjs --include='*.*' -I; then
             echo "::error::Revital Dental details found."; fail=1
           fi
 
