@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EmergencyCall from '../../components/EmergencyCall.astro';
 import Button from '../../components/Button.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
 
@@ -72,26 +73,7 @@ const emergencySchema = {
   <div class="py-16 bg-white">
     <div class="container mx-auto px-4">
       
-      <!-- URGENT ALERT BANNER (Crucial for conversions!) -->
-      <section class="mb-12 max-w-4xl mx-auto" data-aos="fade-up">
-        <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h2 class="text-2xl font-bold text-red-700 mb-2">In Pain? Don't Wait.</h2>
-            <p class="text-red-800">
-              Dental emergencies can't wait. We prioritize emergency cases at our South Austin office (78747).
-              Call us immediately to schedule a same-day visit.
-            </p>
-          </div>
-          <div class="flex-shrink-0">
-            <Button
-              href={`tel:${clinicInfo.phone}`}
-              text={`Call ${clinicInfo.displayPhone}`}
-              variant="primary"
-              class="bg-red-600 hover:bg-red-700 border-red-600 text-white"
-            />
-          </div>
-        </div>
-      </section>
+      <EmergencyCall />
 
       <!-- Introduction -->
       <section class="mb-16 max-w-3xl mx-auto text-center" data-aos="fade-up">
