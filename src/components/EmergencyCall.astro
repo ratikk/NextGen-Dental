@@ -25,7 +25,7 @@ const cards = [
       <h2 id="ec-title">In Pain? Don't Wait.</h2>
       <p>
         Dental emergencies can't wait. We prioritize emergency cases at our South Austin office (78747).
-        Call us immediately to schedule a same-day visit.
+        Call us and we'll tell you how soon we can see you.
       </p>
     </div>
     <a class="ec-call ec-main" href={tel}>Call {clinicInfo.displayPhone}</a>
@@ -43,6 +43,7 @@ const cards = [
       </article>
     ))}
   </div>
+  <p class="ec-er"><strong>Call 911 or go to the ER</strong> if you have trouble breathing or swallowing, bleeding that won't stop, or a serious head or neck injury.</p>
 </section>
 
 <style is:global>
@@ -63,11 +64,13 @@ const cards = [
   .ec h4 { display: flex; align-items: flex-start; gap: 12px; font-size: 1.25rem; line-height: 1.4; }
   .ec h4 svg { flex: none; color: var(--red); }
   .ec-card p { margin-bottom: 18px; }
+  .ec p.ec-er { max-width: none; margin: 18px 0 0; padding: 0 8px 8px; color: #1f2937; }
   @media (min-width: 768px) {
     .ec { padding: 36px 32px 32px; }
     .ec-top { grid-template-columns: 1fr auto; align-items: center; gap: 32px; padding: 0; }
     .ec-main { font-size: 1.375rem; padding: 0 32px; }
     .ec-ask { padding: 0; }
+    .ec p.ec-er { padding: 0; }
     .ec-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
     .ec-card { padding: 28px; }
     .ec-line { min-height: 52px; font-size: 1.125rem; align-self: flex-start; padding: 0 26px; }

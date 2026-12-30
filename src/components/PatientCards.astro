@@ -21,8 +21,12 @@ interface Props {
   tall?: boolean;
   /** Emergency and services pages: the solid button calls the office instead of booking. */
   urgent?: boolean;
+  /** Set when other pages link straight to this section. */
+  id?: string;
+  /** Show each card's link as a button (financing). */
+  buttons?: boolean;
 }
-const { title, cards, photo, photoAlt = '', photoPosition = '50% 20%', photoPositionWide = photoPosition, tall = false, urgent = false } = Astro.props;
+const { title, cards, photo, photoAlt = '', photoPosition = '50% 20%', photoPositionWide = photoPosition, tall = false, urgent = false, id, buttons = false } = Astro.props;
 const tel = `tel:+1${clinicInfo.phone.replace(/\D/g, '')}`;
 
 const icons: Record<Icon, string> = {
@@ -41,7 +45,7 @@ const icons: Record<Icon, string> = {
 };
 ---
 
-<section class:list={['pc', urgent && 'pc-urgent', tall && 'pc-tall', cards.length === 2 && 'pc-two', cards.length === 4 && 'pc-four', !photo && 'pc-even']} aria-labelledby="pc-title">
+<section id={id} class:list={['pc', urgent && 'pc-urgent', tall && 'pc-tall', cards.length === 2 && 'pc-two', cards.length === 4 && 'pc-four', !photo && 'pc-even']} aria-labelledby="pc-title">
   <div class="pc-wrap">
     <h2 id="pc-title">{title}</h2>
     <div class="pc-grid">
@@ -60,7 +64,7 @@ const icons: Record<Icon, string> = {
               ? <a class="pc-solid" href={tel}>Call {clinicInfo.displayPhone}</a>
               : <a class="pc-solid" href={clinicInfo.booking.primary} data-booking-provider={clinicInfo.booking.provider} target="_blank" rel="noopener noreferrer">Book a Consultation</a>
             )}
-            {card.link && <a class="pc-link" href={card.link.href} target={card.link.href.startsWith('http') ? '_blank' : undefined} rel={card.link.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{card.link.text}</a>}
+            {card.link && <a class={buttons ? 'pc-outline pc-btn' : 'pc-link'} href={card.link.href} target={card.link.href.startsWith('http') ? '_blank' : undefined} rel={card.link.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{card.link.text}</a>}
             {card.links && <ul class="pc-links">{card.links.map((l) => <li><a class="pc-link" href={l.href}>{l.text}</a></li>)}</ul>}
           </div>
         </article>
@@ -71,7 +75,7 @@ const icons: Record<Icon, string> = {
 </section>
 
 <style is:global>
-  .pc { --deep: #292524; --brand: #a65b17; background: #fdf6ef; padding: 56px 0; }
+  .pc { --deep: #292524; --brand: #a65b17; background: #fdf6ef; padding: 56px 0; scroll-margin-top: 40px; }
   .pc-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
   .pc h2 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.02em; color: var(--deep); margin: 0 0 24px; text-wrap: balance; }
   .pc-grid { display: grid; gap: 16px; }
@@ -99,11 +103,12 @@ const icons: Record<Icon, string> = {
   .pc-talk-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .pc .pc-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 1px solid var(--brand); border-radius: 12px; background: #fff; color: var(--brand); font-weight: 600; transition: background-color .2s; }
   .pc .pc-outline:hover { background: #fdf1e6; }
+  .pc .pc-btn { width: 100%; margin-top: auto; padding: 0 16px; text-align: center; }
   @media (max-width: 639px) { .pc .pc-talk-links a { width: 100%; } }
   .pc-note { margin: 20px 0 0; font-size: 1.0625rem; line-height: 1.6; color: #1f2937; }
   @media (max-width: 899px) { .pc-urgent .pc-photo { order: 2; } }
   @media (min-width: 900px) {
-    .pc { padding: 72px 0; }
+    .pc { padding: 72px 0; scroll-margin-top: 80px; }
     .pc-grid { grid-template-columns: 1.35fr 1fr; gap: 20px; }
     .pc-main { grid-row: span 2; }
     .pc .pc-photo { height: 380px; object-position: var(--pos-wide); }
