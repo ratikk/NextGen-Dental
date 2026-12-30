@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import Button from '../components/Button.astro';
+import FirstVisit from '../components/FirstVisit.astro';
 import { clinicInfo } from '../utils/clinicInfo';
 
 const breadcrumbItems = [
@@ -116,24 +116,19 @@ const faqs = [
         </div>
       </section>
 
-      <!-- Booking. This was "Patient Forms", but its button opened the scheduler,
-           not forms. If the practice has an online forms link, add it here. -->
-      <section class="mb-20 bg-gray-900 text-white rounded-2xl p-10 md:p-16 text-center" data-aos="fade-up">
-        <h2 class="text-3xl font-bold font-heading mb-6">Book Your First Visit</h2>
+      <FirstVisit />
+
+      <!-- The office has no online forms link yet, so this says how to ask for them.
+           When there is one, add it here as the first button. No data-aos: the
+           "View Patient Forms" link jumps here and the slide-in shifts the landing. -->
+      <section id="patient-forms" class="scroll-mt-40 mb-20 bg-gray-900 text-white rounded-2xl p-10 md:p-16 text-center">
+        <h2 class="text-3xl font-bold font-heading mb-6">Patient Forms</h2>
         <p class="text-gray-300 mb-8 max-w-2xl mx-auto">
-          Tell us you're a new patient, choose the reason for your visit and pick a time. Have your insurance card handy, too.
+          Have a question about new patient forms? Call or text us and we'll tell you what you need to fill out for your visit.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
-          <Button
-            href={clinicInfo.booking.primary}
-            bookingProvider={clinicInfo.booking.provider}
-            text="Book Online"
-            variant="primary"
-            size="lg"
-            class="bg-white text-gray-900 hover:bg-gray-100 border-white"
-            target="_blank"
-            rel="noopener noreferrer"
-          />
+          <a href={`tel:+1${clinicInfo.phone.replace(/\D/g, '')}`} class="inline-flex items-center justify-center min-h-[52px] px-7 rounded-xl bg-white text-gray-900 font-semibold hover:bg-gray-100 transition-colors">Call {clinicInfo.displayPhone}</a>
+          <a href={clinicInfo.textLink} class="inline-flex items-center justify-center min-h-[52px] px-7 rounded-xl border border-white text-white font-semibold hover:bg-white/10 transition-colors">Text {clinicInfo.textNumber}</a>
         </div>
       </section>
 

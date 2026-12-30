@@ -1,0 +1,58 @@
+---
+// "Your first visit, step by step": what happens after a new patient books.
+// Three numbered steps on a line: across on wide screens, down on phones.
+// The text link jumps to #patient-forms further down the same page.
+import { clinicInfo } from '../utils/clinicInfo';
+
+const steps = [
+  { title: 'Get ready for your visit', copy: 'Bring your photo ID, dental insurance card if you have one, and a list of any medications you take.' },
+  { title: 'Meet your dentist', copy: "Tell us what brought you in and what you'd like help with. We'll check your teeth and gums and explain what we see." },
+  { title: 'Talk through your next steps', copy: "We'll explain any recommended treatment, go over estimated costs, and give you time to ask questions." },
+];
+---
+
+<section class="fv" aria-labelledby="fv-title">
+  <h2 id="fv-title">Your first visit, step by step</h2>
+  <ol class="fv-steps" role="list">
+    {steps.map((step, i) => (
+      <li>
+        <span class="fv-num">{i + 1}</span>
+        <div>
+          <h3>{step.title}</h3>
+          <p>{step.copy}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="fv-next">
+    <a class="fv-book" href={clinicInfo.booking.primary} data-booking-provider={clinicInfo.booking.provider} target="_blank" rel="noopener noreferrer">Book Your First Visit</a>
+    <a class="fv-forms" href="#patient-forms">View Patient Forms</a>
+  </div>
+</section>
+
+<style is:global>
+  .fv { --deep: #292524; --brand: #a65b17; background: #fdf6ef; border-radius: 20px; padding: 40px 24px; margin-bottom: 80px; }
+  .fv h2 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.02em; color: var(--deep); margin: 0 0 32px; text-wrap: balance; }
+  .fv-steps { list-style: none; margin: 0; padding: 0; }
+  .fv-steps li { position: relative; display: flex; gap: 18px; padding-bottom: 32px; }
+  .fv-steps li:last-child { padding-bottom: 0; }
+  .fv-num { position: relative; z-index: 1; flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--brand); background: #fff; color: var(--brand); font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.25rem; }
+  .fv-steps li:not(:last-child)::before { content: ''; position: absolute; left: 23px; top: 48px; bottom: 0; width: 2px; background: #e3bf98; }
+  .fv h3 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.375rem; line-height: 1.27; color: var(--deep); margin: 0; padding-top: 10px; }
+  .fv-steps p { margin: 8px 0 0; font-size: 1.0625rem; line-height: 1.6; color: #374151; max-width: 34em; }
+  .fv-next { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 36px; }
+  .fv-book { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0 26px; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 600; transition: background-color .2s; }
+  .fv-book:hover { background: var(--deep); }
+  .fv-forms { display: inline-flex; align-items: center; min-height: 44px; color: #8f5118; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .fv-forms:hover { color: var(--deep); text-decoration-thickness: 2px; }
+  .fv a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  @media (min-width: 640px) { .fv-next { flex-direction: row; gap: 28px; } .fv-book { width: auto; } }
+  @media (min-width: 900px) {
+    .fv { padding: 56px 48px; }
+    .fv-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .fv-steps li { display: block; padding: 0; }
+    .fv-steps li:not(:last-child)::before { left: 48px; right: -40px; top: 23px; bottom: auto; width: auto; height: 2px; }
+    .fv h3 { padding-top: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fv-book { transition: none; } }
+</style>
