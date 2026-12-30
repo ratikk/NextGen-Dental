@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
+import PatientCards from '../../components/PatientCards.astro';
+import { TEAM_IMAGES } from '../../utils/images';
 import { clinicInfo } from '../../utils/clinicInfo';
 
 const breadcrumbItems = [
@@ -68,6 +70,18 @@ const implantSchema = {
       </nav>
     </div>
   </div>
+
+  <PatientCards
+    title="Which one sounds like you?"
+    photo={TEAM_IMAGES.drSuman}
+    photoAlt="Dr. Suman Kondragunta at NextGen Dental"
+    photoPosition="50% 12%"
+    cards={[
+      { icon: 'tooth', heading: "I'm missing one tooth", copy: 'Find out whether a single implant and crown could fill the gap.', link: { text: 'Explore Single Implants', href: '#single-implant' } },
+      { icon: 'denture', heading: 'My dentures move when I eat', copy: 'Ask whether implant-supported dentures could give you a more secure fit.', link: { text: 'Explore Implant Dentures', href: '#implant-dentures' } },
+      { icon: 'cost', heading: 'What will it cost?', copy: 'See what affects the cost, and how insurance and payment plans can help.', link: { text: 'See Cost and Payment Options', href: '#implant-cost' } },
+    ]}
+  />
 
   <div class="py-16 bg-white">
     <div class="container mx-auto px-4">
@@ -152,7 +166,7 @@ const implantSchema = {
         <h2 class="text-2xl font-bold font-heading text-gray-800 mb-6">Implant Solutions We Offer</h2>
 
         <div class="space-y-6">
-          <div class="bg-white shadow-sm border border-gray-100 rounded-lg p-6">
+          <div id="single-implant" class="scroll-mt-40 bg-white shadow-sm border border-gray-100 rounded-lg p-6">
             <h3 class="text-xl font-bold text-gray-800 mb-3">Single Tooth Replacement</h3>
             <p class="text-gray-600">
               Perfect for replacing one missing tooth without grinding down neighboring teeth for a bridge.
@@ -166,12 +180,31 @@ const implantSchema = {
             </p>
           </div>
 
-          <div class="bg-white shadow-sm border border-gray-100 rounded-lg p-6">
+          <div id="implant-dentures" class="scroll-mt-40 bg-white shadow-sm border border-gray-100 rounded-lg p-6">
             <h3 class="text-xl font-bold text-gray-800 mb-3">Implant Dentures (All-on-4)</h3>
             <p class="text-gray-600">
               Secure loose dentures permanently. No more messy adhesives or slipping while you talk.
             </p>
           </div>
+        </div>
+      </section>
+
+      <!-- Cost -->
+      <section id="implant-cost" class="mb-16 max-w-3xl mx-auto scroll-mt-40">
+        <h2 class="text-2xl font-bold font-heading text-gray-800 mb-6">What Will It Cost?</h2>
+        <div class="bg-white shadow-sm border border-gray-100 rounded-lg p-6 space-y-4 text-gray-600">
+          <p>
+            It depends on how many teeth you're replacing and which type of implant treatment fits you. After your exam, we'll go over fees and payment options before treatment starts.
+          </p>
+          <p>
+            <strong class="text-gray-800">Insurance:</strong> many plans now cover a portion of the implant procedure. Call us and we'll check your benefits for free.
+          </p>
+          <p>
+            <strong class="text-gray-800">Payment plans:</strong> we accept CareCredit and Cherry, so you can spread the cost over monthly payments.
+          </p>
+          <p>
+            <a href="/financing" class="text-primary-700 font-semibold underline underline-offset-4 hover:text-primary-900">See insurance and payment plans</a>
+          </p>
         </div>
       </section>
 
@@ -184,13 +217,6 @@ const implantSchema = {
             <h3 class="text-xl font-bold text-gray-800 mb-2">How long do implants last?</h3>
             <p class="text-gray-600">
               With proper care (brushing, flossing, and regular checkups), the titanium implant screw can last a lifetime. The porcelain crown may need replacement after 15-20 years due to normal wear.
-            </p>
-          </div>
-
-          <div class="bg-white shadow-sm border border-gray-100 rounded-lg p-6">
-            <h3 class="text-xl font-bold text-gray-800 mb-2">Does insurance cover implants?</h3>
-            <p class="text-gray-600">
-              Many insurance plans now cover a portion of the implant procedure. We also accept CareCredit and offer flexible financing options to make your smile restoration affordable.
             </p>
           </div>
         </div>

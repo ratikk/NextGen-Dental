@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
+import PatientCards from '../../components/PatientCards.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
 
 const breadcrumbItems = [
@@ -109,6 +110,19 @@ const faqSchema = {
     </div>
   </div>
 
+  <PatientCards
+    title="What would you like to know?"
+    cards={[
+      { icon: 'smile', heading: 'What happens at my first visit?', copy: 'We take a 3D scan of your teeth, with no messy molds, and use it to map out your treatment plan.', link: { text: 'See the Steps', href: '#how-it-works' } },
+      { icon: 'clock', heading: 'Will aligners fit my routine?', copy: "You'll wear them 20 to 22 hours a day and take them out to eat, brush and floss. We check your progress every 6 to 8 weeks.", link: { text: 'Read Common Questions', href: '#common-questions' } },
+      { icon: 'cost', heading: 'How can I pay?', copy: 'Use FSA or HSA funds, or pay monthly with CareCredit or Cherry. Many dental plans cover part of the cost.', link: { text: 'See Cost and Financing', href: '#cost' } },
+    ]}
+  >
+    <p class="pc-cta">
+      <a class="pc-solid" href={clinicInfo.booking.primary} data-booking-provider={clinicInfo.booking.provider} target="_blank" rel="noopener noreferrer">Book an Invisalign Consultation</a>
+    </p>
+  </PatientCards>
+
   <div class="py-16 bg-white">
     <div class="container mx-auto px-4">
       <!-- Introduction -->
@@ -157,7 +171,7 @@ const faqSchema = {
       </section>
 
       <!-- The Process -->
-      <section class="mb-16 max-w-4xl mx-auto" data-aos="fade-up">
+      <section id="how-it-works" class="scroll-mt-40 mb-16 max-w-4xl mx-auto" data-aos="fade-up">
         <h2 class="text-2xl font-bold font-heading text-gray-800 mb-8">Your Path to a Straighter Smile</h2>
         
         <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 before:to-transparent">
@@ -218,7 +232,7 @@ const faqSchema = {
       </section>
 
       <!-- Cost & Insurance FAQ -->
-      <section class="mb-16 max-w-3xl mx-auto" data-aos="fade-up">
+      <section id="cost" class="scroll-mt-40 mb-16 max-w-3xl mx-auto" data-aos="fade-up">
         <h2 class="text-2xl font-bold font-heading text-gray-800 mb-6">Cost & Financing</h2>
         <div class="bg-white border-2 border-primary-100 rounded-xl p-8 shadow-sm">
           <h3 class="text-xl font-bold text-gray-900 mb-4">Is Invisalign Expensive?</h3>
@@ -248,7 +262,7 @@ const faqSchema = {
       </section>
 
       <!-- FAQs -->
-      <section class="mb-16 max-w-3xl mx-auto" data-aos="fade-up">
+      <section id="common-questions" class="scroll-mt-40 mb-16 max-w-3xl mx-auto" data-aos="fade-up">
         <h2 class="text-2xl font-bold font-heading text-gray-800 mb-6">Common Questions</h2>
         
         <div class="space-y-4">

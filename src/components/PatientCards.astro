@@ -1,7 +1,7 @@
 ---
 // Cards headed with what a patient would say, each with a short answer and a
 // next step. The first card is the featured one: it carries the photo and the
-// solid button. Used on the services, implants, Invisalign, emergency and patient pages.
+// solid button. Used on the services, implants, Invisalign and blog pages.
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { clinicInfo } from '../utils/clinicInfo';
@@ -93,6 +93,8 @@ const icons: Record<Icon, string> = {
   .pc-four .pc-main { background: #fef2f2; border-color: #f0b4b4; }
   .pc-four h3 { text-wrap: balance; }
   .pc-four .pc-main h3 svg { color: #b91c1c; }
+  .pc-cta { margin: 24px 0 0; text-align: center; }
+  @media (max-width: 639px) { .pc .pc-cta .pc-solid { width: 100%; } }
   .pc-note { margin: 20px 0 0; font-size: 1.0625rem; line-height: 1.6; color: #1f2937; }
   @media (max-width: 899px) { .pc-urgent .pc-photo { order: 2; } }
   @media (min-width: 900px) {

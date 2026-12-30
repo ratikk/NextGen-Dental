@@ -43,6 +43,8 @@ export const clinicInfo = {
      *  rather than silently dropping events. normalizeBookingProvider is the
      *  runtime backstop if this ever gets past the type checker. */
     provider: "modento" as BookingProvider,
+    /** Not a portal yet: this opens the same scheduler as `primary`. If the practice
+     *  gets a real portal, put its URL here and relabel the buttons that use it. */
     patientPortal: "https://book.modento.io/nextgen-dental/patient-details"
   }
 };
