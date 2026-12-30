@@ -1,0 +1,57 @@
+---
+// Reviews page: Google reviews picked by what a new patient may be worried about.
+// To add "I needed help quickly", put an exact quote from a Google review about an
+// urgent visit in featuredReviews.ts and add a card below. The grid adjusts to three.
+import { clinicInfo } from '../utils/clinicInfo';
+import { featuredReviews } from '../utils/featuredReviews';
+
+const cards = [
+  { heading: 'I was nervous about my visit', review: featuredReviews.nervous },
+  { heading: 'I wanted to understand my options', review: featuredReviews.options },
+];
+---
+
+<section class="rp" aria-labelledby="rp-title">
+  <h2 id="rp-title">What patients say about their visits</h2>
+  <div class:list={['rp-grid', cards.length === 3 && 'rp-three']}>
+    {cards.map(({ heading, review }) => (
+      <figure>
+        <h3>{heading}</h3>
+        <blockquote cite={review.url}>“{review.quote}”</blockquote>
+        <figcaption>
+          <span>{review.name}</span>
+          <a href={review.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${review.name}'s review on Google`}>Read on Google</a>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="rp-next">
+    <a class="rp-book" href={clinicInfo.booking.primary} data-booking-provider={clinicInfo.booking.provider} target="_blank" rel="noopener noreferrer">Book Your First Visit</a>
+  </div>
+</section>
+
+<style is:global>
+  .rp { --deep: #292524; --brand: #a65b17; background: #fdf1e6; border-radius: 20px; padding: 36px 16px; margin-bottom: 64px; }
+  .rp h2, .rp h3 { font-family: Montserrat, sans-serif; font-weight: 700; color: var(--deep); margin: 0; }
+  .rp h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.02em; padding: 0 8px; text-wrap: balance; }
+  .rp h3 { font-size: 1.25rem; line-height: 1.3; }
+  .rp-grid { display: grid; gap: 16px; margin-top: 24px; }
+  .rp figure { display: flex; flex-direction: column; margin: 0; padding: 24px; background: #fff; border-radius: 16px; }
+  .rp blockquote { margin: 12px 0 16px; padding: 0; border: 0; font-size: 1.125rem; font-style: normal; line-height: 1.6; color: #1f2937; }
+  .rp figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; margin-top: auto; color: #4b5563; }
+  .rp figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: #8f5118; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .rp figcaption a:hover { color: var(--deep); }
+  .rp-next { margin-top: 28px; text-align: center; }
+  .rp-book { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0 28px; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 600; transition: background-color .2s; }
+  .rp-book:hover { background: var(--deep); }
+  .rp a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  @media (min-width: 640px) { .rp-book { width: auto; } }
+  @media (min-width: 900px) {
+    .rp { padding: 48px; }
+    .rp h2 { padding: 0; }
+    .rp-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .rp-three { grid-template-columns: repeat(3, 1fr); }
+    .rp figure { padding: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rp-book { transition: none; } }
+</style>

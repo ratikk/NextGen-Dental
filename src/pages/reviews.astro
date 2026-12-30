@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import GoogleReviews from '../components/GoogleReviews';
+import ReviewPicks from '../components/ReviewPicks.astro';
 import { clinicInfo } from '../utils/clinicInfo';
 const pageTitle = "Patient Reviews";
 const pageDescription = `See what our patients are saying about their experience at ${clinicInfo.name}. Read real Google reviews and testimonials from our dental patients in Austin, TX.`;
@@ -50,6 +51,8 @@ const pageDescription = `See what our patients are saying about their experience
           We treat every patient like family. But don't just take our word for it—read what our community has to say about their experience with Dr. K and Dr. Yanala.
         </p>
       </section>
+
+      <ReviewPicks />
 
       <!-- Google Reviews Component -->
       <section class="mb-16" data-aos="fade-up">
