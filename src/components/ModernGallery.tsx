@@ -54,7 +54,7 @@ export default function ModernGallery({ items }: Props) {
             onClick={() => setFilter(category)}
             className={`px-6 py-2.5 rounded-full font-semibold text-sm uppercase tracking-wider transition-all duration-300 ${
               filter === category
-                ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg shadow-blue-500/30 scale-105'
+                ? 'bg-primary-600 text-white shadow-lg scale-105'
                 : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 hover:border-gray-300'
             }`}
           >
@@ -75,7 +75,7 @@ export default function ModernGallery({ items }: Props) {
             {/* Card Header */}
             <div className="p-4 border-b border-gray-100">
               <h3 className="font-bold text-gray-900 text-lg mb-1">{item.title}</h3>
-              <span className="inline-block px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full">
+              <span className="inline-block px-3 py-1 bg-primary-50 text-primary-700 text-xs font-bold rounded-full">
                 {item.category}
               </span>
             </div>
@@ -119,7 +119,7 @@ export default function ModernGallery({ items }: Props) {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end justify-center pb-3">
-                  <span className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-3 py-1 text-xs font-bold rounded-full backdrop-blur-sm tracking-wider shadow-lg">
+                  <span className="bg-primary-600 text-white px-3 py-1 text-xs font-bold rounded-full backdrop-blur-sm tracking-wider shadow-lg">
                     AFTER
                   </span>
                 </div>
@@ -172,7 +172,7 @@ export default function ModernGallery({ items }: Props) {
               <div className="flex items-center justify-center gap-3">
                 <span className={`px-4 py-1.5 text-sm font-bold rounded-full uppercase tracking-wider ${
                   selectedImage.type === 'after'
-                    ? 'bg-gradient-to-r from-green-500 to-emerald-500 text-white'
+                    ? 'bg-primary-600 text-white'
                     : 'bg-gray-800 text-white'
                 }`}>
                   {selectedImage.type}
