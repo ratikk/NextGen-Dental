@@ -6,7 +6,6 @@ import { Image } from 'astro:assets';
 import { TEAM_IMAGES } from '../utils/images';
 import GlassCard from './GlassCard.astro';
 import { featuredReviews } from '../utils/featuredReviews';
-import backdrop from '../assets/images/hero/dental-1.jpg';
 import drSeerpi from '../assets/images/about/dr-seerpi.jpg';
 
 const REVIEWS_ENDPOINT = import.meta.env.PUBLIC_GOOGLE_REVIEWS_ENDPOINT;
@@ -45,8 +44,6 @@ const REVIEWS_ENDPOINT = import.meta.env.PUBLIC_GOOGLE_REVIEWS_ENDPOINT;
       <GlassCard
         title="Ready to come in?"
         accent="We'd love to meet you."
-        photo={backdrop}
-        photoPosition="50% 50%"
         bookText="Book Online"
         review={featuredReviews.anxiety}
         points={[
