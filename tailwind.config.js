@@ -4,32 +4,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        // From the logo: charcoal, orange and a warm white.
-        // 500 is the logo's exact orange, for accents only: white text on it is hard
-        // to read. Buttons use 600. 900 is the charcoal used for page banners.
+        // Option B, "Calm green": forest, green and pale sage, with the logo's orange
+        // (500) kept for accents only. 600 is buttons, 900 is page banners.
         primary: {
-          50: '#f7f4f1',
-          100: '#f4e9e1',
-          200: '#f3ddd0',
-          300: '#ffb48a',
-          400: '#f98b4a',
+          50: '#f1f6f3',
+          100: '#e0ebe5',
+          200: '#cfe3d9',
+          300: '#a8dcc6',
+          400: '#5fa48e',
           500: '#f06000',
-          600: '#c24e00',
-          700: '#a34200',
-          800: '#7f3400',
-          900: '#2b2b2b',
+          600: '#1f5a4c',
+          700: '#184a3e',
+          800: '#123a31',
+          900: '#1f3d36',
         },
         secondary: {
-          50: '#faf8f6',
-          100: '#f0edea',
-          200: '#e5e1dd',
-          300: '#d3cec9',
-          400: '#9b9691',
-          500: '#6b6763',
-          600: '#454340',
-          700: '#2b2b2b',
-          800: '#242424',
-          900: '#1c1c1c',
+          50: '#f8faf9',
+          100: '#ecf2ef',
+          200: '#dfe7e3',
+          300: '#cbd5d0',
+          400: '#94a09b',
+          500: '#66726e',
+          600: '#3c4a46',
+          700: '#1f3d36',
+          800: '#19322c',
+          900: '#132621',
         },
         accent: {
           50: '#f8fafc',
@@ -80,22 +79,17 @@ export default {
           900: '#7f1d1d',
         },
         gray: {
-          50: '#faf8f6',
-          100: '#f0edea',
-          200: '#e5e1dd',
-          300: '#d3cec9',
-          400: '#9b9691',
-          500: '#6b6763',
-          600: '#57534f',
-          700: '#454340',
-          800: '#333230',
-          900: '#2b2b2b',
+          50: '#f8faf9',
+          100: '#ecf2ef',
+          200: '#dfe7e3',
+          300: '#cbd5d0',
+          400: '#94a09b',
+          500: '#66726e',
+          600: '#515e5a',
+          700: '#3c4a46',
+          800: '#243f38',
+          900: '#1f3d36',
         }
-      },
-      // Orange text sits one step darker than orange buttons, so small links stay
-      // readable on the warm white backgrounds.
-      textColor: {
-        primary: { 600: '#a34200', 700: '#8f3a00' },
       },
       fontFamily: {
         sans: ['Open Sans', 'sans-serif'],

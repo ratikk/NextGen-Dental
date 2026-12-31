@@ -107,11 +107,11 @@ const tel = `tel:+1${clinicInfo.phone.replace(/\D/g, '')}`;
 </section>
 
 <style is:global>
-  .hs { --deep: #2b2b2b; --brand: #c24e00; --mist: #f7f4f1; --gold: #f06000; --ink: #2b2b2b; background: #fff; padding: 72px 0; }
+  .hs { --deep: #1f3d36; --brand: #1f5a4c; --mist: #f1f6f3; --gold: #f06000; --ink: #1f3d36; background: #fff; padding: 72px 0; }
   .hs-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
   .hs-head { max-width: 640px; margin-bottom: 32px; }
   .hs h2 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.12; letter-spacing: -.02em; color: var(--deep); margin: 0 0 12px; text-wrap: balance; }
-  .hs-head p { font-size: 1.125rem; line-height: 1.6; color: #57534f; margin: 0; }
+  .hs-head p { font-size: 1.125rem; line-height: 1.6; color: #515e5a; margin: 0; }
   .hs h3 { font-family: Montserrat, sans-serif; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; margin: 0; }
   .hs ul { list-style: none; margin: 0; padding: 0; }
   .hs-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
@@ -122,15 +122,15 @@ const tel = `tel:+1${clinicInfo.phone.replace(/\D/g, '')}`;
   .hs-photo { order: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
   .hs-routine .hs-body { padding: 24px; align-self: center; }
   .hs-routine h3 { font-size: clamp(1.5rem, 3vw, 2rem); color: var(--deep); text-wrap: balance; }
-  .hs-routine p { margin: 10px 0 20px; font-size: 1.0625rem; line-height: 1.6; color: #454340; }
+  .hs-routine p { margin: 10px 0 20px; font-size: 1.0625rem; line-height: 1.6; color: #3c4a46; }
   .hs-pills { display: flex; flex-wrap: wrap; gap: 8px; }
   .hs-pills a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; color: var(--deep); font-weight: 600; font-size: .9375rem; transition: background-color .2s; }
   .hs-pills a:hover { background: var(--brand); color: #fff; }
 
   .hs-urgent { background: var(--deep); color: #fff; padding: 28px; display: flex; flex-direction: column; align-items: flex-start; }
   .hs-urgent h3 { font-size: clamp(1.5rem, 3vw, 2rem); text-wrap: balance; }
-  .hs-urgent p { margin: 12px 0 24px; font-size: 1.0625rem; line-height: 1.6; color: #f7f4f1; }
-  .hs-call { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 56px; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 700; font-size: 1.125rem; margin-top: auto; transition: background-color .2s; }
+  .hs-urgent p { margin: 12px 0 24px; font-size: 1.0625rem; line-height: 1.6; color: #f1f6f3; }
+  .hs-call { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 56px; border-radius: 12px; background: #c24e00; color: #fff; font-weight: 700; font-size: 1.125rem; margin-top: auto; transition: background-color .2s; }
   .hs-call:hover { background: #a34200; }
   .hs-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
   .hs-urgent .hs-911 { margin: 4px 0 0; font-size: .9375rem; }
@@ -142,19 +142,19 @@ const tel = `tel:+1${clinicInfo.phone.replace(/\D/g, '')}`;
   .hs-arrow { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand); transition: transform .25s; }
   .hs-arrow svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.5; }
   .hs-need:hover .hs-arrow { transform: translateX(4px); }
-  .hs .t-worn { fill: #f3ece5; stroke: #d9a684; stroke-width: 2.5; }
-  .hs .t-dull { fill: #f1dfb4; stroke: #d9a684; stroke-width: 2.5; }
-  .hs .t-gap { fill: none; stroke: #d9a684; stroke-width: 2.5; stroke-dasharray: 7 6; }
+  .hs .t-worn { fill: #e6efea; stroke: #9dbdb0; stroke-width: 2.5; }
+  .hs .t-dull { fill: #f1dfb4; stroke: #9dbdb0; stroke-width: 2.5; }
+  .hs .t-gap { fill: none; stroke: #9dbdb0; stroke-width: 2.5; stroke-dasharray: 7 6; }
   .hs .t-good { fill: #fff; stroke: var(--brand); stroke-width: 3; }
   .hs .t-line { fill: none; stroke: var(--brand); stroke-width: 3.5; }
   .hs .t-screw { stroke-width: 4.5; }
   .hs .t-post { fill: var(--brand); }
   .hs .t-spark { fill: var(--gold); }
-  .hs-need .hs-body { background: #fff; border: 1px solid #e5dcd4; border-top: 0; border-radius: 0 0 20px 20px; padding: 22px 24px 12px; flex: 1; }
+  .hs-need .hs-body { background: #fff; border: 1px solid #d9e5de; border-top: 0; border-radius: 0 0 20px 20px; padding: 22px 24px 12px; flex: 1; }
   .hs-need h3 { font-size: 1.375rem; color: var(--deep); margin-bottom: 8px; }
-  .hs-links li + li { border-top: 1px solid #ece6e0; }
+  .hs-links li + li { border-top: 1px solid #e0e9e4; }
   .hs-links a { display: flex; align-items: center; min-height: 48px; color: var(--ink); font-weight: 500; transition: color .2s; }
-  .hs-links a:hover { color: #a34200; text-decoration: underline; text-underline-offset: 4px; }
+  .hs-links a:hover { color: #1f5a4c; text-decoration: underline; text-underline-offset: 4px; }
 
   .hs-all { margin: 28px 0 0; }
   .hs-all a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--brand); border-radius: 12px; color: var(--brand); font-weight: 600; transition: background-color .2s; }

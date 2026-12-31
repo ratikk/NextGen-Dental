@@ -66,11 +66,11 @@ const icons: Record<Icon, string> = {
 </section>
 
 <style is:global>
-  .gc { --peach: #ffb48a; position: relative; isolation: isolate; padding: 16px; border-radius: 24px; overflow: hidden; background: #2b2b2b; }
+  .gc { --peach: #ffb48a; position: relative; isolation: isolate; padding: 16px; border-radius: 24px; overflow: hidden; background: #1f3d36; }
   .gc .gc-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
-  .gc-panel { padding: 28px 22px; border: 2px solid rgba(255, 255, 255, .9); border-radius: 20px; background: rgba(43, 43, 43, .88); }
+  .gc-panel { padding: 28px 22px; border: 2px solid rgba(255, 255, 255, .9); border-radius: 20px; background: rgba(31, 61, 54, .88); }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    .gc-panel { background: rgba(43, 43, 43, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .gc-panel { background: rgba(31, 61, 54, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
   }
   .gc h2 { margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.875rem, 4.6vw, 3.5rem); line-height: 1.08; letter-spacing: -.02em; color: #fff; }
   .gc h2 span { display: block; color: var(--peach); }
@@ -87,10 +87,10 @@ const icons: Record<Icon, string> = {
   .gc h3 { margin: 0 0 6px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.25rem; line-height: 1.3; color: #fff; text-wrap: balance; }
   .gc-links { display: grid; gap: 12px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .4); }
   .gc-links a { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 12px; border: 1px solid #fff; text-align: center; border-radius: 12px; font-weight: 700; transition: background-color .2s, color .2s; }
-  .gc .gc-main { background: #fff; color: #2b2b2b; }
+  .gc .gc-main { background: #fff; color: #1f3d36; }
   .gc .gc-main:hover { background: var(--peach); }
   .gc .gc-second { color: #fff; }
-  .gc .gc-second:hover { background: #fff; color: #2b2b2b; }
+  .gc .gc-second:hover { background: #fff; color: #1f3d36; }
   .gc-links a:focus-visible { outline: 3px solid #ffb48a; outline-offset: 2px; }
   @media (min-width: 900px) {
     .gc { padding: 56px 64px; }
